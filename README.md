@@ -1,22 +1,14 @@
 # Creative Eval · 第一轮裁判校准
 
-[当前评审工具](https://andyzhang666666.github.io/llm-output-eval/) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
+[当前工具 · 复核 2/5](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure) · [English](README.en.md) · [项目索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
 
-把模型当裁判之前，怎样检查这把尺子？
+**给故事打分之前，先看看裁判稳不稳。**
 
-## 值得看的设计
+第一轮给量表定了可观察的标准。[40 条构造样本](data/golden/)里，32 条由作者标注。按样本查[历史输出](results/)，可以分开看重复评分的波动、人与模型的分歧，以及交换顺序带来的影响。
 
-- 先定义可观察的 rubric 锚点，再比较 Prompt。
-- 分开检查重复波动、人机分歧和位置偏差。
-- 保留原始运行与失败记录，不用界面更新冒充模型提升。
+## 从量表到逐条复核
 
-## 建议体验路径
-
-1. 先阅读 rubric 与产品决策，查看第一版的校准目标。
-2. 按样本对照历史原始输出、人工标注与失败原因。
-3. 进入 Eval Lab 查看当前评审界面与 V1 / V2 迭代说明。
-
-**运行方式：** Eval 的历史第一版，保留 40 条构造样本与 32 条作者标注。当前工具见 llm-output-eval，两版样本和判据不合并。
+后来的 [Eval Lab](https://github.com/AndyZhang666666/llm-output-eval) 把评分依据连回原句，允许审阅者另记意见。新界面的公开回放来自 6 篇文本、18 次保存输出，裁判校验另用 30 条单人标注样本。三个样本集目的不同，不能合并成一次提分。
 
 <details>
 <summary>展开实现、模型与验证记录</summary>

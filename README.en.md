@@ -1,24 +1,14 @@
 # Creative Eval · First iteration
 
-[中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Current review tool](https://andyzhang666666.github.io/llm-output-eval/)
+[中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Review a saved score in Eval Lab](https://andyzhang666666.github.io/llm-output-eval/?sample=e06&dimension=structure&lang=en)
 
-How do you check the judge before using it to score content?
+**Before scoring the story, how stable is the judge?**
 
-## Product decisions
+This first iteration tests a rubric on [40 constructed examples](data/golden/). The author labeled 32 of them. [Saved outputs](results/) let you look for disagreement, variation across repeated scores and sensitivity to the order of a pair.
 
-- Define observable rubric anchors before comparing prompts.
-- Inspect repeatability, human disagreement and position bias separately.
-- Keep original runs and failures; interface changes are not model improvements.
+## What changed in the next version
 
-## Walkthrough
-
-1. Read the rubric and design decisions for the first calibration iteration.
-2. Inspect saved model output, author labels and failures by sample.
-3. Open Eval Lab for the current review interface and the V1 / V2 iteration account.
-
-## Run mode and limits
-
-The first Eval iteration, retaining 40 constructed samples and 32 author labels. The current interface is llm-output-eval. Samples and criteria differ, so their scores must not be pooled.
+[Eval Lab](https://github.com/AndyZhang666666/llm-output-eval) lets a reviewer inspect the quotation and keep a separate finding. It replays 18 saved outputs on six texts. A different, single-rater judge check uses 30 examples. These sets have different purposes and cannot establish a before-and-after improvement.
 
 Saved model outputs and calibration results belong to their original samples and prompts. This documentation update does not rerun model evaluations or establish production accuracy. Labels and disagreements remain inspectable.
 
